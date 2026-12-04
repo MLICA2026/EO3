@@ -1241,6 +1241,23 @@ header {
 .tab-nav{ align-items:center; }
 .tab-nav .tab-btn{ display:inline-flex; align-items:center; height:100%; }
 
+
+/* ── Recent frequent topics ── */
+.recent-note{font-size:.8rem;color:var(--mli-grey);margin:-.4rem 0 1.1rem;line-height:1.5}
+.freq-badge{min-width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--mli-blue),var(--mli-green));color:#fff;line-height:1}
+.freq-badge b{font-size:1rem}.freq-badge small{font-size:.55rem;opacity:.9;margin-top:2px}
+.freq-badge.hot{background:linear-gradient(135deg,#E8833A,#E0A63A)}
+.q-meta{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem}
+.chip{font-size:.68rem;padding:.12rem .5rem;border-radius:20px;background:#F5F1E8;color:#7A6A4A;white-space:nowrap}
+.q-row.static{cursor:default}.q-row.static:hover{border-color:#E0EDF5;background:#fff}
+.mini-variants{margin-top:.45rem;font-size:.8rem;color:#4A5A6A;line-height:1.45}
+.mini-variants div{margin-top:.2rem}
+.variants-box{background:#fff;border:1.5px solid #E0EDF5;border-radius:10px;padding:1rem 1.2rem;margin-bottom:1.2rem}
+.variants-title{font-size:.8rem;font-weight:700;color:var(--mli-blue);margin-bottom:.6rem}
+.variant{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;border-top:1px dashed #E8EEF2;font-size:.85rem;line-height:1.45}
+.variant:first-of-type{border-top:none}.variant .chip{flex-shrink:0;margin-top:1px}
+.recent-empty{color:var(--mli-grey);font-size:.9rem;padding:1rem 0}
+@media (max-width:640px){.variant{flex-direction:column;gap:.2rem}}
 </style>
 </head>
 <body>
@@ -1257,7 +1274,8 @@ header {
     </div>
   </div>
   <nav class="tab-nav">
-    <span class="tab-btn active">🌿 L'Environnement</span>
+    <button class="tab-btn active" id="tabMain" onclick="showView('main')">🌿 L'Environnement</button>
+    <button class="tab-btn" id="tabRecent" onclick="showView('recent')">🔥 Sujets fréquents</button>
     <div class="zoom-ctrl">
       <button type="button" class="zoom-btn" onclick="zoomStep(-10)" title="Réduire (Ctrl -)">−</button>
       <input type="range" id="zoomRange" min="60" max="200" value="100" step="5" class="zoom-slider" oninput="applyZoom(this.value)" title="Zoom">
@@ -1284,6 +1302,19 @@ header {
   <div class="q-grid" id="qGrid"></div>
 </div>
 
+<!-- RECENT VIEW -->
+<div id="view-recent" style="display:none;max-width:1100px;margin:0 auto;padding:1.5rem 2rem;">
+  <div class="cat-page-header">
+    <span class="cat-page-icon">🔥</span>
+    <div style="flex:1">
+      <div class="cat-page-title">Sujets fréquents · novembre–décembre 2026</div>
+      <div class="cat-page-cn">🌿 L'Environnement</div>
+    </div>
+  </div>
+  <div class="recent-note">Sujets de ce thème apparus plusieurs fois aux sessions de novembre et décembre 2026, classés par nombre d'apparitions. Cliquez sur un sujet pour voir les arguments et toutes les formulations vues à l'examen. Source : pass-tcfca.com · mis à jour le 4 décembre 2026.</div>
+  <div class="q-grid" id="recentGrid"></div>
+</div>
+
 <!-- DETAIL VIEW -->
 <div id="view-detail" style="display:none;max-width:1100px;margin:0 auto;padding:1.5rem 2rem;">
   <button class="back-btn" onclick="goBack()" style="display:inline-flex;margin-bottom:1.2rem">← Retour aux questions</button>
@@ -1291,6 +1322,7 @@ header {
     <div class="q-label">🎙️ Question · TCF Canada Tâche 3</div>
     <div class="q-fr" id="detail-qfr"></div>
   </div>
+  <div class="variants-box" id="variants-box" style="display:none"></div>
   <div class="t3-timer-bar" id="t3-timer">
     <div class="t3-timer-display" id="t3-timer-display">4:30</div>
     <div class="t3-timer-label">🎤 Task 3 · Expression d'un point de vue — 4 min 30 (no preparation) </div>
@@ -1375,6 +1407,176 @@ const CAT_CN = 'Environment';
 const CAT_ICON = '🌿';
 
 const QS = [
+  // ── L'IMMIGRATION ──
+  { cat:'quotidien', key:'imm_difficile',
+    fr:"Vivre dans un pays étranger est difficile. Êtes-vous d’accord avec cette affirmation ?",
+    pour:[
+      { arg:"La barrière de la langue complique toutes les situations du quotidien", ex:"Prendre un rendez-vous chez le médecin, comprendre un bail ou parler au téléphone avec la banque devient stressant quand on ne maîtrise pas la langue." },
+      { arg:"Les démarches administratives sont longues et complexes (permis, visa, reconnaissance des diplômes)", ex:"Beaucoup d'ingénieurs ou de médecins immigrés doivent refaire des examens avant de pouvoir exercer leur métier au Canada." },
+      { arg:"L'éloignement de la famille et des amis provoque un sentiment de solitude", ex:"Pendant les fêtes comme le Nouvel An chinois ou Noël, beaucoup d'immigrés ressentent fortement le mal du pays." },
+      { arg:"Il faut souvent recommencer sa carrière à zéro, sans réseau professionnel", ex:"Sans expérience locale ni contacts, il est difficile d'obtenir un premier emploi qualifié." },
+    ],
+    contre:[
+      { arg:"Les pays d'accueil proposent de nombreux services pour aider les nouveaux arrivants", ex:"Au Canada, des organismes offrent gratuitement des cours de langue, de l'aide à la recherche d'emploi et des séances d'information." },
+      { arg:"Les communautés déjà installées facilitent l'arrivée et l'adaptation", ex:"À Toronto ou à Vancouver, on trouve des associations, des commerces et des réseaux d'entraide de presque toutes les origines." },
+      { arg:"Les difficultés sont temporaires et permettent de devenir plus fort et plus autonome", ex:"Après un ou deux ans, la plupart des immigrés ont trouvé leurs repères, un travail et un nouveau cercle d'amis." },
+    ],
+  },
+  { cat:'quotidien', key:'imm_communaute',
+    fr:"Quand on vit à l’étranger, il est indispensable de rester dans la communauté de son pays d’origine. Qu’en pensez-vous?",
+    pour:[
+      { arg:"La communauté d'origine apporte un soutien moral et pratique dès l'arrivée", ex:"Des compatriotes peuvent aider à trouver un logement, expliquer les démarches ou recommander un médecin qui parle notre langue." },
+      { arg:"Elle permet de préserver sa langue, ses traditions et son identité", ex:"Célébrer les fêtes traditionnelles ensemble aide les enfants nés à l'étranger à connaître la culture de leurs parents." },
+      { arg:"Elle limite le sentiment de solitude et le mal du pays", ex:"Partager un repas de son pays avec des amis de la même origine rend l'éloignement plus facile à vivre." },
+    ],
+    contre:[
+      { arg:"Rester uniquement dans sa communauté freine l'apprentissage de la langue du pays d'accueil", ex:"Une personne qui ne parle que sa langue maternelle au travail, au magasin et entre amis progresse très lentement en français ou en anglais." },
+      { arg:"Cela réduit les opportunités professionnelles et sociales", ex:"La majorité des offres d'emploi se trouvent grâce aux réseaux locaux ; s'isoler dans sa communauté limite ces contacts." },
+      { arg:"L'intégration passe par la rencontre avec la population locale et les autres cultures", ex:"Participer à des activités de quartier ou faire du bénévolat permet de comprendre les codes et les valeurs du pays d'accueil." },
+      { arg:"Le meilleur équilibre est de garder des liens avec sa communauté tout en s'ouvrant aux autres", ex:"On peut fêter le Nouvel An lunaire en famille et la fête du Canada avec ses collègues." },
+    ],
+  },
+  { cat:'quotidien', key:'imm_culture',
+    fr:"Faut-il s’intégrer dans la culture du pays d’accueil ou préserver sa propre culture?",
+    pour:[
+      { arg:"S'intégrer est nécessaire pour trouver un emploi et participer à la vie sociale", ex:"Comprendre les habitudes au travail (ponctualité, small talk, façon de communiquer) aide à réussir professionnellement." },
+      { arg:"Adopter certaines valeurs du pays d'accueil montre du respect envers la société qui nous accueille", ex:"Respecter les règles, les lois et les coutumes locales facilite les relations avec les voisins et les collègues." },
+      { arg:"L'intégration facilite la vie des enfants à l'école", ex:"Des parents qui connaissent le système scolaire peuvent mieux accompagner leurs enfants et communiquer avec les enseignants." },
+    ],
+    contre:[
+      { arg:"Préserver sa culture est essentiel pour garder son identité et ses racines", ex:"Parler sa langue maternelle à la maison permet aux enfants de communiquer avec leurs grands-parents restés au pays." },
+      { arg:"La diversité culturelle enrichit le pays d'accueil", ex:"Au Canada, le multiculturalisme est une valeur officielle : les festivals, la cuisine et les arts des différentes communautés font partie de l'identité du pays." },
+      { arg:"On n'est pas obligé de choisir : on peut s'intégrer tout en gardant sa culture", ex:"Beaucoup d'immigrés travaillent en français ou en anglais et continuent de célébrer leurs fêtes traditionnelles en famille." },
+    ],
+  },
+  { cat:'quotidien', key:'imm_benefique',
+    fr:"L’immigration est bénéfique pour le pays d’accueil. Qu’en pensez-vous?",
+    pour:[
+      { arg:"Les immigrés comblent le manque de main-d'œuvre dans de nombreux secteurs", ex:"Au Canada, la santé, la construction et l'agriculture ont besoin de travailleurs étrangers pour fonctionner." },
+      { arg:"L'immigration compense le vieillissement de la population", ex:"Avec un faible taux de natalité, les nouveaux arrivants aident à financer les retraites et les services publics." },
+      { arg:"Les immigrés créent des entreprises et stimulent l'économie", ex:"De nombreux restaurants, commerces et start-ups sont fondés par des personnes venues d'autres pays." },
+      { arg:"La diversité culturelle enrichit la société", ex:"Les échanges entre cultures apportent de nouvelles idées, de nouvelles cuisines et une plus grande ouverture d'esprit." },
+    ],
+    contre:[
+      { arg:"Une arrivée trop rapide peut mettre sous pression le logement et les services publics", ex:"Dans les grandes villes, la hausse de la demande contribue à l'augmentation des loyers et à l'allongement des listes d'attente." },
+      { arg:"L'intégration demande des investissements importants (cours de langue, accompagnement)", ex:"Sans ces programmes, certains nouveaux arrivants restent isolés et ont du mal à trouver un emploi." },
+      { arg:"Les compétences des immigrés ne sont pas toujours reconnues, ce qui représente un gaspillage de talents", ex:"Des médecins ou des ingénieurs étrangers travaillent parfois comme chauffeurs faute de reconnaissance de leurs diplômes." },
+    ],
+  },
+  { cat:'quotidien', key:'imm_experience',
+    fr:"Vivre une expérience à l’étranger apporte toujours des avantages. Qu’en pensez-vous",
+    pour:[
+      { arg:"On découvre une nouvelle culture et on devient plus ouvert d'esprit", ex:"Vivre au quotidien avec des personnes d'autres origines aide à dépasser les préjugés." },
+      { arg:"On apprend ou on améliore une langue étrangère rapidement", ex:"Une année au Québec permet de progresser en français beaucoup plus vite qu'en classe dans son pays." },
+      { arg:"On développe son autonomie et sa capacité d'adaptation", ex:"Gérer seul un logement, un budget et des démarches dans un pays inconnu rend plus mature et plus confiant." },
+      { arg:"Une expérience internationale est valorisée sur le marché du travail", ex:"Les employeurs apprécient les candidats qui ont travaillé ou étudié à l'étranger." },
+    ],
+    contre:[
+      { arg:"L'expérience peut être difficile : solitude, choc culturel, problèmes financiers", ex:"Certains étudiants étrangers rentrent chez eux plus tôt que prévu parce qu'ils ne supportent pas l'isolement." },
+      { arg:"Les avantages ne sont pas automatiques : ils dépendent de l'attitude de la personne", ex:"Quelqu'un qui reste toujours avec des compatriotes ne profitera pas vraiment de la culture et de la langue locales." },
+      { arg:"L'éloignement peut fragiliser les liens familiaux", ex:"On peut manquer des événements importants comme un mariage, une naissance ou la maladie d'un parent." },
+    ],
+  },
+  { cat:'quotidien', key:'imm_langue',
+    fr:"Il n’est pas nécessaire de parler la langue d’un pays pour y habiter. Êtes-vous de cet avis",
+    pour:[
+      { arg:"Les outils de traduction permettent de communiquer dans les situations simples", ex:"Avec une application de traduction, on peut faire ses courses, demander son chemin ou lire un menu." },
+      { arg:"Dans les grandes villes, on peut vivre dans sa communauté ou en anglais", ex:"À Toronto, certains quartiers permettent de faire presque tout dans sa langue maternelle." },
+      { arg:"Certains emplois internationaux n'exigent pas la langue locale", ex:"Dans les entreprises multinationales, l'anglais est souvent la seule langue de travail." },
+    ],
+    contre:[
+      { arg:"La langue est indispensable pour trouver un emploi qualifié", ex:"Au Québec, la majorité des postes exigent le français ; sans cette langue, les opportunités sont très limitées." },
+      { arg:"Elle est nécessaire pour l'autonomie au quotidien : santé, administration, école des enfants", ex:"Sans parler la langue, il faut toujours dépendre de quelqu'un pour un rendez-vous médical ou une réunion de parents." },
+      { arg:"Parler la langue permet de créer des liens et de vraiment s'intégrer", ex:"Discuter avec ses voisins ou ses collègues est la meilleure façon de se sentir chez soi dans un nouveau pays." },
+      { arg:"C'est aussi une question de respect envers le pays d'accueil", ex:"Faire l'effort de parler la langue locale montre qu'on s'intéresse à la culture du pays." },
+    ],
+  },
+  { cat:'quotidien', key:'imm_quitter',
+    fr:"Quitter son pays d’origine est une décision facile à prendre. Qu’en pensez-vous",
+    pour:[
+      { arg:"Pour certaines personnes, les raisons de partir sont évidentes : meilleur emploi, sécurité, avenir des enfants", ex:"Une famille qui veut offrir une meilleure éducation à ses enfants peut prendre cette décision rapidement." },
+      { arg:"Aujourd'hui, la mondialisation et Internet rendent le départ moins effrayant", ex:"On peut s'informer en ligne, préparer son projet à distance et rester en contact par vidéo avec sa famille." },
+      { arg:"Les jeunes sans responsabilités familiales partent plus facilement", ex:"Beaucoup d'étudiants partent étudier à l'étranger sans hésiter, par goût de l'aventure." },
+    ],
+    contre:[
+      { arg:"C'est une décision difficile car il faut laisser sa famille et ses amis", ex:"Dire au revoir à des parents âgés est souvent le moment le plus douloureux du départ." },
+      { arg:"Partir implique de grands risques : perte de son statut professionnel, incertitude financière", ex:"Un cadre expérimenté peut devoir accepter un emploi moins qualifié pendant ses premières années à l'étranger." },
+      { arg:"On abandonne sa langue, ses habitudes et ses repères culturels", ex:"Même après plusieurs années, beaucoup d'immigrés disent ressentir encore le mal du pays." },
+      { arg:"Les démarches d'immigration sont longues et coûteuses, ce qui oblige à bien réfléchir", ex:"Tests de langue, évaluation des diplômes, frais de dossier : le processus peut durer plusieurs années." },
+    ],
+  },
+
+  // ── SUJETS FRÉQUENTS (nouveaux) ──
+  { cat:'enviro', key:'voiture',
+    fr:"De nos jours, est-il possible de vivre sans voiture?",
+    pour:[
+      { arg:"En ville, les transports en commun suffisent pour la plupart des déplacements", ex:"À Montréal ou à Toronto, le métro, le bus et le tramway permettent d'aller au travail sans voiture." },
+      { arg:"Vivre sans voiture permet d'économiser beaucoup d'argent", ex:"Assurance, essence, entretien et stationnement coûtent souvent plusieurs centaines de dollars par mois." },
+      { arg:"C'est un choix bénéfique pour l'environnement et la santé", ex:"Marcher ou faire du vélo réduit la pollution et permet de faire de l'exercice tous les jours." },
+      { arg:"De nouvelles solutions remplacent la voiture personnelle", ex:"L'autopartage, les vélos en libre-service et les applications de covoiturage sont de plus en plus répandus." },
+    ],
+    contre:[
+      { arg:"À la campagne et en banlieue, la voiture reste indispensable", ex:"Dans les petites villes, les bus passent rarement et les commerces sont loin des habitations." },
+      { arg:"La voiture est très pratique pour les familles", ex:"Avec des enfants, il est difficile de faire les courses, aller à l'école et aux activités sans voiture." },
+      { arg:"Le climat rend les déplacements à pied ou à vélo difficiles", ex:"Au Canada, l'hiver est long et froid : attendre le bus à moins vingt degrés n'est pas agréable." },
+    ],
+  },
+  { cat:'tech', key:'telephone',
+    fr:"Le téléphone portable est un objet indispensable à la vie de tous les jours. Qu’en pensez-vous?",
+    pour:[
+      { arg:"Le téléphone permet de rester joignable et de communiquer à tout moment", ex:"En cas d'urgence, on peut appeler sa famille ou les secours immédiatement." },
+      { arg:"Il est devenu nécessaire pour de nombreuses démarches du quotidien", ex:"Banque en ligne, paiement, billets de transport, authentification à deux facteurs : tout passe par le téléphone." },
+      { arg:"Il regroupe de nombreux outils utiles en un seul objet", ex:"GPS, appareil photo, agenda, traducteur : un seul appareil remplace une dizaine d'objets." },
+      { arg:"Il est essentiel pour le travail et la vie professionnelle", ex:"Beaucoup d'employeurs communiquent par messagerie et attendent une réponse rapide." },
+    ],
+    contre:[
+      { arg:"On peut vivre sans téléphone : nos parents et grands-parents l'ont fait", ex:"Il y a trente ans, on prenait rendez-vous à l'avance et on utilisait des cartes papier." },
+      { arg:"La dépendance au téléphone nuit à la concentration et aux relations", ex:"Lors des repas, beaucoup de personnes regardent leur écran au lieu de discuter avec leurs proches." },
+      { arg:"Une utilisation excessive peut avoir des effets sur la santé", ex:"Regarder son téléphone tard le soir perturbe le sommeil." },
+    ],
+  },
+  { cat:'culture', key:'celebrites',
+    fr:"Les célébrités devraient participer davantage à la vie politique. Que pensez-vous de cette affirmation?",
+    pour:[
+      { arg:"Les célébrités ont une grande influence et peuvent attirer l'attention sur des causes importantes", ex:"Des acteurs et des chanteurs ont aidé à sensibiliser le public au changement climatique ou à la lutte contre la pauvreté." },
+      { arg:"Elles peuvent encourager les jeunes à s'intéresser à la politique et à voter", ex:"Lorsqu'un artiste populaire appelle à voter, la participation des jeunes peut augmenter." },
+      { arg:"Ce sont des citoyens comme les autres : ils ont le droit d'exprimer leur opinion", ex:"Rien n'interdit à un sportif ou à un artiste de s'engager pour ses idées." },
+    ],
+    contre:[
+      { arg:"Être célèbre ne signifie pas être compétent en politique", ex:"Un excellent chanteur ne connaît pas forcément l'économie, le droit ou la gestion d'un pays." },
+      { arg:"Leur influence peut manipuler l'opinion des fans", ex:"Certains fans suivent l'avis de leur idole sans réfléchir par eux-mêmes." },
+      { arg:"La politique risque de devenir un spectacle", ex:"On vote alors pour une personnalité médiatique plutôt que pour un programme." },
+      { arg:"Les célébrités peuvent être utiles autrement, par exemple dans des actions caritatives", ex:"Organiser des concerts de bienfaisance ou soutenir des associations est une forme d'engagement sans faire de politique." },
+    ],
+  },
+  { cat:'quotidien', key:'animaux',
+    fr:"Les animaux de compagnie peuvent-ils rendre les personnes plus heureuses ? Pourquoi ?",
+    pour:[
+      { arg:"Les animaux apportent de l'affection et réduisent le sentiment de solitude", ex:"Pour une personne âgée qui vit seule, un chat ou un chien est une vraie compagnie au quotidien." },
+      { arg:"Ils ont des effets positifs sur la santé physique et mentale", ex:"Promener son chien oblige à marcher tous les jours, et caresser un animal aide à diminuer le stress." },
+      { arg:"Ils favorisent les rencontres et les liens sociaux", ex:"Au parc, les propriétaires de chiens discutent facilement entre eux." },
+      { arg:"Ils apprennent aux enfants le sens des responsabilités", ex:"Nourrir et s'occuper d'un animal aide un enfant à devenir plus attentif aux autres." },
+    ],
+    contre:[
+      { arg:"Un animal demande beaucoup de temps, d'argent et d'organisation", ex:"Nourriture, vétérinaire, garde pendant les vacances : les frais peuvent être élevés." },
+      { arg:"Il peut créer des contraintes et du stress plutôt que du bonheur", ex:"Un chien qui aboie ou abîme les meubles peut provoquer des conflits avec les voisins ou la famille." },
+      { arg:"Certaines personnes accordent aux animaux une place excessive au détriment des relations humaines", ex:"Certains propriétaires dépensent énormément pour leur animal mais voient rarement leurs amis." },
+    ],
+  },
+  { cat:'sante', key:'sport',
+    fr:"Faut-il forcer les enfants à faire du sport ? Qu’en pensez-vous ? Pourquoi ?",
+    pour:[
+      { arg:"Le sport est essentiel pour la santé et la croissance des enfants", ex:"L'activité physique régulière prévient l'obésité et renforce les os et les muscles." },
+      { arg:"Le sport apprend la discipline, l'effort et l'esprit d'équipe", ex:"Dans une équipe de soccer, l'enfant apprend à respecter les règles et à jouer avec les autres." },
+      { arg:"Les enfants passent trop de temps devant les écrans", ex:"Une activité sportive obligatoire après l'école limite le temps passé sur les jeux vidéo." },
+    ],
+    contre:[
+      { arg:"Forcer un enfant peut le dégoûter du sport pour toujours", ex:"Beaucoup d'adultes qui ne font pas de sport racontent qu'on les obligeait à pratiquer une activité qu'ils détestaient." },
+      { arg:"Il vaut mieux encourager et laisser l'enfant choisir son activité", ex:"Essayer plusieurs sports (natation, danse, arts martiaux) permet à l'enfant de trouver celui qui lui plaît." },
+      { arg:"Trop de compétition peut créer du stress et des blessures", ex:"Certains enfants subissent une pression énorme de leurs parents pour gagner." },
+    ],
+  },
+
   // ── LA VIE QUOTIDIENNE ──
   { cat:'quotidien',
     fr:"Faut-il rendre les transports en commun gratuits en ville ?",
@@ -1943,6 +2145,22 @@ const QS = [
 // ── EXTRA PRACTICE QUESTIONS BY CATEGORY (from opal) ──
 const EXTRA = {
   quotidien: [
+    "Pensez-vous que vivre dans un pays étranger soit difficile ?",
+    "S’installer à l’étranger pour travailler ne présente pas de difficultés. Êtes-vous d’accord ? Expliquez pourquoi ?",
+    "Pensez-vous qu’il soit plus facile pour les jeunes de vivre à l’étranger ? Pourquoi ?",
+    "S’intégrer dans un nouveau pays n’est jamais facile. Êtes-vous d’accord ? Expliquez pourquoi.",
+    "À votre avis, est-il facile de se faire des amis quand on s’installe dans un nouveau pays ? Pourquoi ?",
+    "Vivre à l’étranger est-il une expérience positive ou négative ? Pourquoi ?",
+    "Vivre à l’étranger implique-t-il de rester proche de la communauté de son pays natal ? Quel est votre avis ?",
+    "Pensez-vous qu’il soit simple de préserver sa culture d’origine en vivant à l’étranger ? Expliquez pourquoi ?",
+    "Est-il nécessaire pour les immigrés de bien connaître le pays dans lequel ils souhaitent s’installer ? Quel est votre avis ?",
+    "À votre avis, les enfants peuvent-ils aider à mieux s’intégrer lorsqu’on arrive dans un pays étranger ? Expliquez pourquoi ?",
+    "Selon vous, un monde sans frontière, ni passeport, ni visa est-il possible ? Pourquoi ?",
+    "Changer de pays, c’est changer de culture. Qu’en pensez-vous ?",
+    "Il est nécessaire d’avoir une expérience professionnelle ou universitaire à l’étranger pour réussir sa carrière professionnelle. Êtes-vous d’accord avec cette affirmation",
+    "L’immigration est bénéfique pour le pays d’accueil. Qu’en pensez-vous?",
+    "Il n’est pas nécessaire de parler la langue d’un pays pour y habiter. Êtes-vous de cet avis",
+    "Quitter son pays d’origine est une décision facile à prendre. Qu’en pensez-vous",
     "Beaucoup d'habitants des grandes villes s'installent à la campagne pour vivre sans stress. Qu'en pensez-vous ?",
     "De nos jours, est-il possible de vivre sans voiture ?",
     "De nos jours, les gens ne s'envoient presque plus de courrier (cartes de vœux, lettres d'amour, etc.). Est-ce regrettable ?",
@@ -2097,6 +2315,45 @@ const EXTRA = {
 let currentCatId = null;
 let currentQ = null;
 
+const IMM_VOCAB = {
+    noms: [
+      { w:"le pays d'accueil", ex:"Il est important de respecter les règles du pays d'accueil." },
+      { w:"le pays d'origine", ex:"Beaucoup d'immigrés gardent des liens forts avec leur pays d'origine." },
+      { w:"le nouvel arrivant / la nouvelle arrivante", ex:"Des organismes aident les nouveaux arrivants à trouver un emploi." },
+      { w:"l'intégration (f)", ex:"L'intégration passe d'abord par l'apprentissage de la langue." },
+      { w:"la communauté", ex:"La communauté chinoise de Vancouver est très dynamique." },
+      { w:"le mal du pays", ex:"Pendant les fêtes, beaucoup d'immigrés ont le mal du pays." },
+      { w:"le choc culturel", ex:"Le choc culturel est souvent plus fort pendant les premiers mois." },
+      { w:"la barrière de la langue", ex:"La barrière de la langue complique la recherche d'emploi." },
+      { w:"les démarches administratives (f.pl)", ex:"Les démarches administratives peuvent prendre plusieurs mois." },
+      { w:"la reconnaissance des diplômes", ex:"La reconnaissance des diplômes étrangers reste un grand défi." },
+      { w:"la main-d'œuvre", ex:"Le Canada manque de main-d'œuvre dans le secteur de la santé." },
+      { w:"le multiculturalisme", ex:"Le multiculturalisme est une valeur importante au Canada." },
+    ],
+    verbes: [
+      { w:"s'installer", ex:"Ils se sont installés à Montréal il y a trois ans." },
+      { w:"s'intégrer", ex:"Pour s'intégrer, il faut s'ouvrir à la culture locale." },
+      { w:"s'adapter à", ex:"Les enfants s'adaptent souvent plus vite que les adultes." },
+      { w:"quitter son pays", ex:"Quitter son pays est une décision qui demande du courage." },
+      { w:"immigrer / émigrer", ex:"Ma famille a immigré au Canada en 2020." },
+      { w:"accueillir", ex:"Le Canada accueille des centaines de milliers d'immigrants chaque année." },
+      { w:"préserver", ex:"On peut s'intégrer tout en préservant sa propre culture." },
+      { w:"se sentir chez soi", ex:"Après deux ans, je me sens enfin chez moi ici." },
+    ],
+    adj: [
+      { w:"étranger / étrangère", ex:"Vivre dans un pays étranger change notre regard sur le monde." },
+      { w:"multiculturel(le)", ex:"Toronto est l'une des villes les plus multiculturelles du monde." },
+      { w:"bilingue", ex:"Être bilingue est un atout sur le marché du travail canadien." },
+      { w:"isolé(e)", ex:"Sans réseau, on peut se sentir isolé les premiers mois." },
+      { w:"enrichissant(e)", ex:"Vivre à l'étranger est une expérience très enrichissante." },
+    ],
+    express: [
+      { w:"sortir de sa zone de confort", ex:"Partir à l'étranger oblige à sortir de sa zone de confort." },
+      { w:"repartir de zéro", ex:"Beaucoup d'immigrés doivent repartir de zéro professionnellement." },
+      { w:"avoir un pied dans chaque culture", ex:"Mes enfants ont un pied dans chaque culture." },
+      { w:"d'une part… d'autre part…", ex:"D'une part, l'immigration est enrichissante ; d'autre part, elle demande beaucoup d'efforts." },
+    ],
+  };
 const VOCAB = {
   quotidien: {
     noms: [
@@ -2566,7 +2823,7 @@ function clearPractice() {
 }
 
 function exportWork(qfr) {
-  const name = document.getElementById('practice-name')?.value.trim() || '（sans nom）';
+  const name = document.getElementById('practice-name')?.value.trim() || '(sans nom)';
   const intro = document.getElementById('prac-intro')?.value.trim() || '—';
   const dev   = document.getElementById('prac-dev')?.value.trim() || '—';
   const ccl   = document.getElementById('prac-ccl')?.value.trim() || '—';
@@ -2585,7 +2842,7 @@ function exportWork(qfr) {
 }
 
 function copyExport() {
-  const name = document.getElementById('practice-name')?.value.trim() || '（sans nom）';
+  const name = document.getElementById('practice-name')?.value.trim() || '(sans nom)';
   const intro = document.getElementById('prac-intro')?.value.trim() || '—';
   const dev   = document.getElementById('prac-dev')?.value.trim() || '—';
   const ccl   = document.getElementById('prac-ccl')?.value.trim() || '—';
@@ -2778,6 +3035,58 @@ function pickRandom(catId) {
   });
 })();
 
+
+
+// ═══ Recent frequent topics (Nov.–Dec. 2026) ═══
+const RECENT = [{"theme": "profession", "fr": "Le développement du télétravail est un progrès pour tous. Qu’en pensez-vous ?", "freq": 6, "months": [["Nov.", 5], ["Déc.", 1]], "variants": [{"m": "Déc.", "c": 3, "t": "Le développement du télétravail en est une amélioration pour tous. Qu’en pensez-vous"}, {"m": "Nov.", "c": 16, "t": "Le développement du télétravail est un progrès pour tous. Qu’en pensez-vous ?"}, {"m": "Nov.", "c": 15, "t": "Quel est votre avis sur le télétravail ?"}, {"m": "Nov.", "c": 7, "t": "Le développement du télétravail en est une amélioration pour tous. Qu’en pensez-vous"}, {"m": "Nov.", "c": 6, "t": "Les entreprises devraient-elles réduire le télétravail pour leurs salariés ? Pourquoi ?"}, {"m": "Nov.", "c": 9, "t": "Pensez-vous que le travail à distance aide vraiment à mieux équilibrer la vie professionnelle et la vie privée ?"}], "refFr": "Le télétravail permet-il un bon équilibre entre vie professionnelle et vie personnelle ?"}, {"theme": "quotidien", "fr": "Vivre dans un pays étranger est difficile. Êtes-vous d’accord avec cette affirmation ?", "freq": 6, "months": [["Nov.", 6]], "variants": [{"m": "Nov.", "c": 21, "t": "Vivre dans un pays étranger est difficile. Êtes-vous d’accord avec cette affirmation ?"}, {"m": "Nov.", "c": 12, "t": "Pensez-vous que vivre dans un pays étranger soit difficile ?"}, {"m": "Nov.", "c": 10, "t": "S’installer à l’étranger pour travailler ne présente pas de difficultés. Êtes-vous d’accord ? Expliquez pourquoi ?"}, {"m": "Nov.", "c": 9, "t": "Pensez-vous qu’il soit plus facile pour les jeunes de vivre à l’étranger ? Pourquoi ?"}, {"m": "Nov.", "c": 19, "t": "S’intégrer dans un nouveau pays n’est jamais facile. Êtes-vous d’accord ? Expliquez pourquoi."}, {"m": "Nov.", "c": 20, "t": "À votre avis, est-il facile de se faire des amis quand on s’installe dans un nouveau pays ? Pourquoi ?"}], "refKey": "imm_difficile"}, {"theme": "enviro", "fr": "De nos jours, est-il possible de vivre sans voiture?", "freq": 5, "months": [["Nov.", 3], ["Déc.", 2]], "variants": [{"m": "Déc.", "c": 3, "t": "De nos jours, il est possible de vivre sans voiture. Qu’en pensez-vous"}, {"m": "Déc.", "c": 1, "t": "Pensez-vous qu’il soit possible de vivre sans voiture dans la vie actuelle ?"}, {"m": "Nov.", "c": 16, "t": "De nos jours, est-il possible de vivre sans voiture?"}, {"m": "Nov.", "c": 15, "t": "Que pensez-vous de la vie sans voiture?"}, {"m": "Nov.", "c": 7, "t": "De nos jours, il est possible de vivre sans voiture. Qu’en pensez-vous"}], "refKey": "voiture"}, {"theme": "tech", "fr": "Le téléphone portable est un objet indispensable à la vie de tous les jours. Qu’en pensez-vous?", "freq": 5, "months": [["Nov.", 4], ["Déc.", 1]], "variants": [{"m": "Déc.", "c": 3, "t": "Peut-on vivre aujourd’hui sans téléphone portable ? Quel est votre avis ?"}, {"m": "Nov.", "c": 16, "t": "Le téléphone portable est un objet indispensable à la vie de tous les jours. Qu’en pensez-vous?"}, {"m": "Nov.", "c": 15, "t": "Le téléphone portable est-il indispensable selon vous?"}, {"m": "Nov.", "c": 7, "t": "Peut-on vivre aujourd’hui sans téléphone portable ? Quel est votre avis ?"}, {"m": "Nov.", "c": 3, "t": "Peut-on facilement se passer de son téléphone mobile ? Quel est votre avis ?"}], "refKey": "telephone"}, {"theme": "quotidien", "fr": "Quand on vit à l’étranger, il est indispensable de rester dans la communauté de son pays d’origine. Qu’en pensez-vous?", "freq": 5, "months": [["Nov.", 4], ["Déc.", 1]], "variants": [{"m": "Déc.", "c": 3, "t": "Vivre à l’étranger implique-t-il de rester proche de la communauté de son pays natal ? Quel est votre avis ?"}, {"m": "Nov.", "c": 16, "t": "Quand on vit à l’étranger, il est indispensable de rester dans la communauté de son pays d’origine. Qu’en pensez-vous?"}, {"m": "Nov.", "c": 7, "t": "Vivre à l’étranger implique-t-il de rester proche de la communauté de son pays natal ? Quel est votre avis ?"}, {"m": "Nov.", "c": 15, "t": "Faut-il s’intégrer dans la culture du pays d’accueil ou préserver sa propre culture?"}, {"m": "Nov.", "c": 2, "t": "Pensez-vous qu’il soit simple de préserver sa culture d’origine en vivant à l’étranger ? Expliquez pourquoi ?"}], "refKey": "imm_communaute"}, {"theme": "education", "fr": "Faut-il avoir un niveau d’études élevé pour réussir dans la vie ? Pourquoi ?", "freq": 5, "months": [["Nov.", 5]], "variants": [{"m": "Nov.", "c": 14, "t": "Faut-il avoir un niveau d’études élevé pour réussir dans la vie ? Pourquoi ?"}, {"m": "Nov.", "c": 24, "t": "De nos jours, les jeunes doivent absolument faire des études pour trouver un emploi. Qu’en pensez-vous ?"}, {"m": "Nov.", "c": 22, "t": "Faire des études aide à réussir sa vie professionnelle. Qu’en pensez-vous ?"}, {"m": "Nov.", "c": 4, "t": "Actuellement, avoir un diplôme est souvent nécessaire pour obtenir un travail. Êtes-vous d’accord"}, {"m": "Nov.", "c": 1, "t": "Il faut avoir suivi des études pour obtenir des revenus élevés. Qu’en pensez-vous"}], "refFr": "Faut-il faire beaucoup d'études pour réussir sa vie ?"}, {"theme": "culture", "fr": "Les célébrités devraient participer davantage à la vie politique. Que pensez-vous de cette affirmation?", "freq": 4, "months": [["Nov.", 3], ["Déc.", 1]], "variants": [{"m": "Déc.", "c": 3, "t": "Pensez-vous que les personnes célèbre devraient jouer un rôle plus actif dans la vie publique ?"}, {"m": "Nov.", "c": 16, "t": "Les célébrités devraient participer davantage à la vie politique. Que pensez-vous de cette affirmation?"}, {"m": "Nov.", "c": 15, "t": "Pensez-vous que les célébrités ont leur place en politique?"}, {"m": "Nov.", "c": 7, "t": "Pensez-vous que les personnes célèbre devraient jouer un rôle plus actif dans la vie publique ?"}], "refKey": "celebrites"}, {"theme": "tech", "fr": "Aujourd’hui, beaucoup disent qu’on ne peut plus vivre sans la technologie. Quelle est votre opinion ?", "freq": 4, "months": [["Nov.", 4]], "variants": [{"m": "Nov.", "c": 4, "t": "Aujourd’hui, beaucoup disent qu’on ne peut plus vivre sans la technologie. Quelle est votre opinion ?"}, {"m": "Nov.", "c": 20, "t": "À votre avis, peut-on vivre sans Internet ? Pourquoi ?"}, {"m": "Nov.", "c": 14, "t": "Pensez-vous qu’on puisse vivre aujourd’hui sans Internet ? Pourquoi ?"}, {"m": "Nov.", "c": 8, "t": "Certaines personnes préfèrent vivre sans se servir de la technologie (téléphone, Internet, ordinateur). Qu’en pensez-vous"}], "refFr": "De nos jours, il est impossible de vivre sans Internet. Qu'en pensez-vous ?"}, {"theme": "quotidien", "fr": "Les animaux de compagnie peuvent-ils rendre les personnes plus heureuses ? Pourquoi ?", "freq": 4, "months": [["Nov.", 4]], "variants": [{"m": "Nov.", "c": 13, "t": "Les animaux de compagnie peuvent-ils rendre les personnes plus heureuses ? Pourquoi ?"}, {"m": "Nov.", "c": 21, "t": "Pour quelles raisons voudrait-on un animal domestique chez soi ?"}, {"m": "Nov.", "c": 5, "t": "Pourquoi certaines personnes veulent-elles avoir un animal chez elles ?"}, {"m": "Nov.", "c": 4, "t": "Les animaux domestiques occupent une place trop grande dans notre vie sociale. Quel est votre avis ?"}], "refKey": "animaux"}, {"theme": "famille", "fr": "Pensez-vous qu’il soit plus simple de vivre seul(e) que de vivre en famille ?", "freq": 3, "months": [["Nov.", 1], ["Déc.", 2]], "variants": [{"m": "Déc.", "c": 1, "t": "Pensez-vous qu’il soit plus simple de vivre seul(e) que de vivre en famille ?"}, {"m": "Déc.", "c": 2, "t": "Pensez-vous que l’on puisse être épanoui en vivant seul ? Pourquoi ?"}, {"m": "Nov.", "c": 20, "t": "Il est difficile de vivre seul(e). Êtes-vous d’accord ?"}], "refFr": "Il est plus facile de vivre seul(e) qu'en famille. Qu'en pensez-vous ?"}, {"theme": "loisirs", "fr": "Pensez-vous que le développement du tourisme soit utile à votre pays ? Pourquoi ?", "freq": 3, "months": [["Nov.", 3]], "variants": [{"m": "Nov.", "c": 21, "t": "Pensez-vous que le développement du tourisme soit utile à votre pays ? Pourquoi ?"}, {"m": "Nov.", "c": 12, "t": "Pourquoi est-il important de développer le tourisme dans un pays ?"}, {"m": "Nov.", "c": 8, "t": "La croissance du tourisme peut détériorer certaines régions. Qu’en pensez-vous"}], "refFr": "Le tourisme joue-t-il un rôle important dans un pays ?"}, {"theme": "education", "fr": "Il est nécessaire d’apprendre aux enfants les langues dès le bas âge. Qu’en pensez-vous?", "freq": 3, "months": [["Nov.", 3]], "variants": [{"m": "Nov.", "c": 23, "t": "Il est nécessaire d’apprendre aux enfants les langues dès le bas âge. Qu’en pensez-vous?"}, {"m": "Nov.", "c": 22, "t": "Apprendre une langue étrangère est difficile. Êtes-vous d’accord avec cette affirmation?"}, {"m": "Nov.", "c": 11, "t": "Les jeunes apprennent-ils facilement une nouvelle langue ? Pourquoi ?"}], "refFr": "Faut-il commencer l'enseignement des langues étrangères dès le plus jeune âge ?"}, {"theme": "sante", "fr": "Selon certains, la vie rurale est plus bénéfique pour la santé que la vie urbaine. Quel est votre avis ?", "freq": 3, "months": [["Nov.", 3]], "variants": [{"m": "Nov.", "c": 4, "t": "Selon certains, la vie rurale est plus bénéfique pour la santé que la vie urbaine. Quel est votre avis ?"}, {"m": "Nov.", "c": 11, "t": "Vivre en ville est plus stressant qu’à la campagne. Êtes-vous d’accord avec cette affirmation ?"}, {"m": "Nov.", "c": 17, "t": "Est-ce agréable pour les personnes âgées de vivre en milieu urbain ou en milieu rural? Quelle est votre opinion sur ce sujet?"}], "refFr": "Pour être en bonne santé, est-il préférable de vivre à la campagne plutôt qu'en ville ?"}, {"theme": "tech", "fr": "Les enfants ne devraient pas avoir le droit d’accéder à Internet chez eux. Êtes-vous d’accord", "freq": 3, "months": [["Nov.", 3]], "variants": [{"m": "Nov.", "c": 1, "t": "Les enfants ne devraient pas avoir le droit d’accéder à Internet chez eux. Êtes-vous d’accord"}, {"m": "Nov.", "c": 18, "t": "Il est déconseillé d’acheter un téléphone portable à un enfant. Qu’en pensez-vous ?"}, {"m": "Nov.", "c": 17, "t": "Que pensez-vous de l’utilisation du téléphone portable par les élèves dans les écoles ?"}], "refFr": "Faut-il interdire aux enfants l'accès aux écrans (télévision, portable, ordinateur…) ?"}, {"theme": "sante", "fr": "Faut-il forcer les enfants à faire du sport ? Qu’en pensez-vous ? Pourquoi ?", "freq": 3, "months": [["Nov.", 2], ["Déc.", 1]], "variants": [{"m": "Nov.", "c": 8, "t": "Faut-il forcer les enfants à faire du sport ? Qu’en pensez-vous ? Pourquoi ?"}, {"m": "Nov.", "c": 3, "t": "Les enfants devraient être encouragés à prendre part aux compétitions sportives. Partagez-vous cette opinion"}, {"m": "Déc.", "c": 4, "t": "Comment pourrait-on encourager davantage de personnes à pratiquer une activité sportive ?"}], "refKey": "sport"}, {"theme": "quotidien", "fr": "Vivre une expérience à l’étranger apporte toujours des avantages. Qu’en pensez-vous", "freq": 2, "months": [["Déc.", 2]], "variants": [{"m": "Déc.", "c": 1, "t": "Vivre une expérience à l’étranger apporte toujours des avantages. Qu’en pensez-vous"}, {"m": "Déc.", "c": 4, "t": "Vivre à l’étranger est-il une expérience positive ou négative ? Pourquoi ?"}], "refKey": "imm_experience"}, {"theme": "profession", "fr": "Est-il raisonnable de faire travailler les personnes jusqu’à l’âge de 70 ans ? Pourquoi ?", "freq": 2, "months": [["Nov.", 1], ["Déc.", 1]], "variants": [{"m": "Déc.", "c": 1, "t": "Est-il raisonnable de faire travailler les personnes jusqu’à l’âge de 70 ans ? Pourquoi ?"}, {"m": "Nov.", "c": 13, "t": "À votre avis, jusqu’à quel âge est-il raisonnable de travailler ? Expliquez ?"}], "refFr": "Que pensez-vous de l'idée de travailler jusqu'à 70 ans ?"}, {"theme": "profession", "fr": "La chose la plus importante dans un travail c’est le salaire. Qu’en pensez-vous ?", "freq": 2, "months": [["Nov.", 1], ["Déc.", 1]], "variants": [{"m": "Nov.", "c": 17, "t": "La chose la plus importante dans un travail c’est le salaire. Qu’en pensez-vous ?"}, {"m": "Déc.", "c": 4, "t": "Le salaire est-il le principal facteur de motivation des employés dans une entreprise ? Pourquoi ?"}], "refFr": "La chose la plus importante dans un travail est le salaire. Qu'en pensez-vous ?"}, {"theme": "profession", "fr": "L’essentiel dans la vie est-il de trouver du bonheur au travail ? Qu’en pensez-vous", "freq": 2, "months": [["Nov.", 1], ["Déc.", 1]], "variants": [{"m": "Déc.", "c": 2, "t": "L’essentiel dans la vie est-il de trouver du bonheur au travail ? Qu’en pensez-vous"}, {"m": "Nov.", "c": 23, "t": "Lorsqu’on aime son travail on le fait bien. Êtes-vous d’accord ?"}]}, {"theme": "sante", "fr": "Le stress peut avoir des effets positifs et encourager les personnes à agir. Qu’en pensez-vous", "freq": 2, "months": [["Nov.", 2]], "variants": [{"m": "Nov.", "c": 10, "t": "Le stress peut avoir des effets positifs et encourager les personnes à agir. Qu’en pensez-vous"}, {"m": "Nov.", "c": 21, "t": "Le stress est un bon stimulant. Qu’en pensez-vous ?"}], "refFr": "Le stress peut-il être utile ? Comment bien le gérer ?"}, {"theme": "famille", "fr": "À votre avis, faut-il de l’autorité pour élever correctement un enfant ? Pourquoi ?", "freq": 2, "months": [["Nov.", 2]], "variants": [{"m": "Nov.", "c": 14, "t": "À votre avis, faut-il de l’autorité pour élever correctement un enfant ? Pourquoi ?"}, {"m": "Nov.", "c": 10, "t": "Est-il important d’adopter une attitude autoritaire envers ses enfants ? Qu’en pensez-vous"}], "refFr": "Faut-il adopter une éducation stricte ? Qu'en pensez-vous ?"}, {"theme": "education", "fr": "Certains parents décident de faire cours à leurs enfants à la maison plutôt qu’à l’école. Qu’en pensez-vous ?", "freq": 2, "months": [["Nov.", 2]], "variants": [{"m": "Nov.", "c": 18, "t": "Certains parents décident de faire cours à leurs enfants à la maison plutôt qu’à l’école. Qu’en pensez-vous ?"}, {"m": "Nov.", "c": 17, "t": "Certains parents favorisent l’éducation à la maison. Qu’en pensez-vous ?"}]}, {"theme": "culture", "fr": "Selon vous, lire est-il une activité inutile ? Pourquoi ?", "freq": 2, "months": [["Nov.", 1], ["Déc.", 1]], "variants": [{"m": "Déc.", "c": 2, "t": "Selon vous, lire est-il une activité inutile ? Pourquoi ?"}, {"m": "Nov.", "c": 3, "t": "À notre époque, le livre n’a plus d’utilité. Partagez-vous cette opinion"}]}, {"theme": "quotidien", "fr": "La consommation d’objets comme les vêtements et les téléphones est-elle excessive ? Pourquoi ?", "freq": 2, "months": [["Nov.", 2]], "variants": [{"m": "Nov.", "c": 6, "t": "La consommation d’objets comme les vêtements et les téléphones est-elle excessive ? Pourquoi ?"}, {"m": "Nov.", "c": 2, "t": "Que pensez-vous des habitudes de consommation dans les pays riches ?"}]}, {"theme": "sante", "fr": "La bonne santé exige-t-elle de consommer seulement des produits biologiques ? Êtes-vous d’accord", "freq": 2, "months": [["Nov.", 2]], "variants": [{"m": "Nov.", "c": 14, "t": "La bonne santé exige-t-elle de consommer seulement des produits biologiques ? Êtes-vous d’accord"}, {"m": "Nov.", "c": 5, "t": "Quelle est votre opinion sur l’essor de l’agriculture biologique ?"}]}, {"theme": "culture", "fr": "D’après vous, est-il important d’être à la mode?", "freq": 2, "months": [["Nov.", 2]], "variants": [{"m": "Nov.", "c": 24, "t": "D’après vous, est-il important d’être à la mode?"}, {"m": "Nov.", "c": 9, "t": "L’habillement a-t-il une influence dans la vie de chaque jour ? Pourquoi ?"}]}, {"theme": "sante", "fr": "Pour être en bonne santé, il faut arrêter de manger de la viande. Que pensez-vous de cette affirmation?", "freq": 2, "months": [["Nov.", 1], ["Déc.", 1]], "variants": [{"m": "Nov.", "c": 22, "t": "Pour être en bonne santé, il faut arrêter de manger de la viande. Que pensez-vous de cette affirmation?"}, {"m": "Déc.", "c": 2, "t": "Le plus important pour conserver la santé est-il de bien se nourrir ? Qu’en pensez-vous"}]}, {"theme": "profession", "fr": "Obtenir un emploi quand on est jeune peut poser plus de difficultés. Êtes-vous d’accord ? Pourquoi ?", "freq": 2, "months": [["Nov.", 2]], "variants": [{"m": "Nov.", "c": 8, "t": "Obtenir un emploi quand on est jeune peut poser plus de difficultés. Êtes-vous d’accord ? Pourquoi ?"}, {"m": "Nov.", "c": 13, "t": "Selon vous, que doit faire un jeune pour trouver un emploi ?"}]}, {"theme": "tech", "fr": "Grâce aux réseaux sociaux, est-il plus facile de rencontrer de nouvelles personnes et de créer des amitiés ? Quel est votre avis ?", "freq": 2, "months": [["Nov.", 2]], "variants": [{"m": "Nov.", "c": 3, "t": "Grâce aux réseaux sociaux, est-il plus facile de rencontrer de nouvelles personnes et de créer des amitiés ? Quel est votre avis ?"}, {"m": "Nov.", "c": 11, "t": "Les amitiés sur Internet ont-elles une base aussi solide que les amitiés familiales ? Pourquoi ?"}]}, {"theme": "enviro", "fr": "Pensez-vous que les transports en commun doivent être accessibles gratuitement à tous les habitants des grandes villes ?", "freq": 2, "months": [["Nov.", 2]], "variants": [{"m": "Nov.", "c": 14, "t": "Pensez-vous que les transports en commun doivent être accessibles gratuitement à tous les habitants des grandes villes ?"}, {"m": "Nov.", "c": 23, "t": "Pour protéger la planète, les transports publics devraient être gratuits. Que pensez-vous de cette affirmation?"}], "refFr": "Faut-il rendre les transports en commun gratuits en ville ?"}];
+(function(){ ['noms','verbes','adj','express'].forEach(function(k){ VOCAB.quotidien[k] = (VOCAB.quotidien[k]||[]).concat(IMM_VOCAB[k]||[]); }); })();
+var currentView = 'main';
+function vChip(v){ return '<span class="chip">' + v.m + ' · série ' + v.c + '</span>'; }
+function resolveRecent(r){
+  if (!r.refKey && !r.refFr) return null;
+  var src = r.refKey ? QS.find(function(x){ return x.key === r.refKey; }) : QS.find(function(x){ return x.fr === r.refFr; });
+  if (!src) return null;
+  return { cat: src.cat, fr: r.fr, pour: src.pour, contre: src.contre, variants: r.variants };
+}
+function showView(v){
+  currentView = v;
+  t3TimerReset();
+  document.getElementById('view-detail').style.display = 'none';
+  document.getElementById('view-list').style.display = v === 'main' ? '' : 'none';
+  document.getElementById('view-recent').style.display = v === 'recent' ? '' : 'none';
+  document.getElementById('tabMain').classList.toggle('active', v === 'main');
+  document.getElementById('tabRecent').classList.toggle('active', v === 'recent');
+  window.scrollTo(0,0);
+}
+goBack = function(){ showView(currentView); };
+var _openDetail = openDetail;
+openDetail = function(q){
+  _openDetail(q);
+  document.getElementById('view-recent').style.display = 'none';
+  var box = document.getElementById('variants-box');
+  if (q.variants && q.variants.length){
+    box.innerHTML = '<div class="variants-title">📝 Formulations vues à l\'examen (' + q.variants.length + ')</div>' +
+      q.variants.map(function(v){ return '<div class="variant">' + vChip(v) + '<span>' + v.t + '</span></div>'; }).join('');
+    box.style.display = '';
+  } else { box.style.display = 'none'; }
+};
+(function initRecent(){
+  var list = RECENT.filter(function(r){ return r.theme === CAT_ID; }).sort(function(a,b){ return b.freq - a.freq; });
+  var grid = document.getElementById('recentGrid');
+  if (!list.length){ grid.innerHTML = '<div class="recent-empty">Aucun sujet de ce thème n\'est apparu plusieurs fois en novembre–décembre 2026.</div>'; return; }
+  list.forEach(function(r){
+    var q = resolveRecent(r);
+    var row = document.createElement('div');
+    row.className = 'q-row' + (q ? '' : ' static');
+    var mon = r.months.map(function(m){ return '<span class="chip">' + m[0] + ' ×' + m[1] + '</span>'; }).join('');
+    var mini = q ? '' : '<div class="mini-variants">' + r.variants.map(function(v){ return '<div>' + vChip(v) + ' ' + v.t + '</div>'; }).join('') + '</div>';
+    row.innerHTML = '<div class="freq-badge' + (r.freq >= 5 ? ' hot' : '') + '"><b>×' + r.freq + '</b><small>fois</small></div>' +
+      '<div class="q-row-text"><div class="q-row-fr">' + r.fr + '</div><div class="q-meta">' + mon + '</div>' + mini + '</div>' +
+      (q ? '<div class="q-arrow">›</div>' : '');
+    if (q) row.onclick = function(){ openDetail(q); };
+    grid.appendChild(row);
+  });
+})();
 
 // ═══ TIMER · Task 3 countdown (classroom use)═══
 var t3Timer = { total:270, remaining:270, interval:null, running:false };
