@@ -1256,6 +1256,7 @@ header {
 .variants-title{font-size:.8rem;font-weight:700;color:var(--mli-blue);margin-bottom:.6rem}
 .variant{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;border-top:1px dashed #E8EEF2;font-size:.85rem;line-height:1.45}
 .variant:first-of-type{border-top:none}.variant .chip{flex-shrink:0;margin-top:1px}
+.new-badge{display:inline-block;font-size:.66rem;font-weight:700;color:#2E8A5C;background:#EAF7F0;border:1px solid #BFE5CF;border-radius:20px;padding:.05rem .45rem;margin-right:.45rem;vertical-align:middle}
 .recent-empty{color:var(--mli-grey);font-size:.9rem;padding:1rem 0}
 @media (max-width:640px){.variant{flex-direction:column;gap:.2rem}}
 </style>
@@ -1311,7 +1312,7 @@ header {
       <div class="cat-page-cn">💼 La Profession</div>
     </div>
   </div>
-  <div class="recent-note">Sujets de ce thème apparus plusieurs fois aux sessions de novembre et décembre 2026, classés par nombre d'apparitions. Cliquez sur un sujet pour voir les arguments et toutes les formulations vues à l'examen. Source : pass-tcfca.com · mis à jour le 4 décembre 2026.</div>
+  <div class="recent-note">Sujets de ce thème apparus plusieurs fois aux sessions de novembre et décembre 2026, classés par nombre d'apparitions. Cliquez sur un sujet pour voir les arguments. Source : pass-tcfca.com · mis à jour le 4 décembre 2026.</div>
   <div class="q-grid" id="recentGrid"></div>
 </div>
 
@@ -1322,7 +1323,6 @@ header {
     <div class="q-label">🎙️ Question · TCF Canada Tâche 3</div>
     <div class="q-fr" id="detail-qfr"></div>
   </div>
-  <div class="variants-box" id="variants-box" style="display:none"></div>
   <div class="t3-timer-bar" id="t3-timer">
     <div class="t3-timer-display" id="t3-timer-display">4:30</div>
     <div class="t3-timer-label">🎤 Task 3 · Expression d'un point de vue — 4 min 30 (no preparation) </div>
@@ -2143,6 +2143,7 @@ const QS = [
 ];
 
 // ── EXTRA PRACTICE QUESTIONS BY CATEGORY (from opal) ──
+const NEW_EXTRA = ["Pensez-vous que vivre dans un pays étranger soit difficile ?", "S’installer à l’étranger pour travailler ne présente pas de difficultés. Êtes-vous d’accord ? Expliquez pourquoi ?", "Pensez-vous qu’il soit plus facile pour les jeunes de vivre à l’étranger ? Pourquoi ?", "S’intégrer dans un nouveau pays n’est jamais facile. Êtes-vous d’accord ? Expliquez pourquoi.", "À votre avis, est-il facile de se faire des amis quand on s’installe dans un nouveau pays ? Pourquoi ?", "Vivre à l’étranger est-il une expérience positive ou négative ? Pourquoi ?", "Vivre à l’étranger implique-t-il de rester proche de la communauté de son pays natal ? Quel est votre avis ?", "Pensez-vous qu’il soit simple de préserver sa culture d’origine en vivant à l’étranger ? Expliquez pourquoi ?", "Est-il nécessaire pour les immigrés de bien connaître le pays dans lequel ils souhaitent s’installer ? Quel est votre avis ?", "À votre avis, les enfants peuvent-ils aider à mieux s’intégrer lorsqu’on arrive dans un pays étranger ? Expliquez pourquoi ?", "Changer de pays, c’est changer de culture. Qu’en pensez-vous ?", "Il est nécessaire d’avoir une expérience professionnelle ou universitaire à l’étranger pour réussir sa carrière professionnelle. Êtes-vous d’accord avec cette affirmation", "L’immigration est bénéfique pour le pays d’accueil. Qu’en pensez-vous?", "Il n’est pas nécessaire de parler la langue d’un pays pour y habiter. Êtes-vous de cet avis", "Quitter son pays d’origine est une décision facile à prendre. Qu’en pensez-vous"];
 const EXTRA = {
   quotidien: [
     "Pensez-vous que vivre dans un pays étranger soit difficile ?",
@@ -3008,7 +3009,7 @@ function pickRandom(catId) {
     document.getElementById('extra-count').textContent = '(' + extras.length + ')';
     var rows = extras.map(function(q, i) {
       return '<div class="extra-item"><span class="extra-num">' + (i+1) +
-             '</span><span class="extra-text">' + q + '</span></div>';
+             '</span><span class="extra-text">' + (NEW_EXTRA.indexOf(q) >= 0 ? '<span class="new-badge">🆕 Nouveau</span>' : '') + q + '</span></div>';
     }).join('');
     document.getElementById('extra-panel').innerHTML =
       '<div class="extra-random-bar">' +
@@ -3028,7 +3029,7 @@ function pickRandom(catId) {
     row.innerHTML =
       '<div class="q-num-badge">' + (i+1) + '</div>' +
       '<div class="q-row-text">' +
-        '<div class="q-row-fr">' + q.fr + '</div>' +
+        '<div class="q-row-fr">' + (q.key ? '<span class="new-badge">🆕 Nouveau</span>' : '') + q.fr + '</div>' +
       '</div><div class="q-arrow">›</div>';
     row.onclick = function() { openDetail(q); };
     grid.appendChild(row);
@@ -3063,12 +3064,6 @@ var _openDetail = openDetail;
 openDetail = function(q){
   _openDetail(q);
   document.getElementById('view-recent').style.display = 'none';
-  var box = document.getElementById('variants-box');
-  if (q.variants && q.variants.length){
-    box.innerHTML = '<div class="variants-title">📝 Formulations vues à l\'examen (' + q.variants.length + ')</div>' +
-      q.variants.map(function(v){ return '<div class="variant">' + vChip(v) + '<span>' + v.t + '</span></div>'; }).join('');
-    box.style.display = '';
-  } else { box.style.display = 'none'; }
 };
 (function initRecent(){
   var list = RECENT.filter(function(r){ return r.theme === CAT_ID; }).sort(function(a,b){ return b.freq - a.freq; });
@@ -3079,7 +3074,7 @@ openDetail = function(q){
     var row = document.createElement('div');
     row.className = 'q-row' + (q ? '' : ' static');
     var mon = r.months.map(function(m){ return '<span class="chip">' + m[0] + ' ×' + m[1] + '</span>'; }).join('');
-    var mini = q ? '' : '<div class="mini-variants">' + r.variants.map(function(v){ return '<div>' + vChip(v) + ' ' + v.t + '</div>'; }).join('') + '</div>';
+    var mini = '';
     row.innerHTML = '<div class="freq-badge' + (r.freq >= 5 ? ' hot' : '') + '"><b>×' + r.freq + '</b><small>fois</small></div>' +
       '<div class="q-row-text"><div class="q-row-fr">' + r.fr + '</div><div class="q-meta">' + mon + '</div>' + mini + '</div>' +
       (q ? '<div class="q-arrow">›</div>' : '');
@@ -3156,7 +3151,7 @@ function gTimerReset(key,total){
 // -- Zoom (classroom) --
 function applyZoom(v){
   v = Math.max(60, Math.min(200, parseInt(v) || 100));
-  ['view-list','view-detail'].forEach(function(id){
+  ['view-list','view-detail','view-recent'].forEach(function(id){
     var el = document.getElementById(id);
     if(el) el.style.zoom = (v/100);
   });
